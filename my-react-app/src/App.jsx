@@ -6,6 +6,24 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0);
 
+  const mudarCorComWhile = () => {
+    const element = document.getElementById("nome");
+    const cores = ["red", "blue"];
+    let i = 0;
+  
+    while (i < cores.length) {
+      if (count > 3) {
+        element.style.color = cores[0];
+      }
+      else if (count < -3 ) {
+        element.style.color = cores[1];
+      }
+      i++;
+    }
+  };
+
+  mudarCorComWhile();
+  
   return (
     <>
       <div>
@@ -13,11 +31,11 @@ function App() {
           <img src="src/logo-etec.png" alt="."></img>
         </a>
       </div>
-      <h1>ISRAEL</h1>
+      <h1 id="nome" >ISRAEL</h1>
       <div className="card"> 
       <h1 
         id="contador"
-        style={{color: count >= 10 ? "red" : "white" }}
+        style={{color: count < 3 && count > -3 ? "red" : "blue" }}
       >
         {count}
       </h1>
