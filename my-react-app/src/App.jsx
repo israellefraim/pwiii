@@ -4,30 +4,36 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
 
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
+        <a href="https://eteccamargoaranha.cps.sp.gov.br/" target="_blank">
+          <img src="src/logo-etec.png" alt="."></img>
         </a>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+      <h1>ISRAEL</h1>
+      <div className="card"> 
+      <h1 
+        id="contador"
+        style={{color: count >= 10 ? "red" : "white" }}
+      >
+        {count}
+      </h1>
+
+        <button onClick={() => setCount((count) => count - 1)}>
+          -1 
         </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+        <button onClick={() => setCount((count) => count + 1)}>
+          +1 
+        </button>
+        
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <p>A soma de <b>2 + 3</b> é <b>{2 + 3}</b></p>
+    <p>A subtração de <b>10 - 3</b> é <b>{10 - 3}</b></p>
+    <p>O produto de <b>23 * 8</b> é <b>{23 * 8}</b></p>
+    <p>A divisão de <b>50 / 10</b> é <b>{50 / 10}</b></p>
     </>
   )
 }
